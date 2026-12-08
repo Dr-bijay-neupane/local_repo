@@ -1,0 +1,216 @@
+:root {
+  --sea: #0f4c5c;
+  --sand: #f4f0e8;
+  --paper: #fffdf9;
+  --ink: #1d2b2f;
+  --muted: #5f6f73;
+  --line: #d9d3c7;
+  --signal: #e36414;
+  --signal-dark: #c4540d;
+  --error: #b3261e;
+  --fb: #1877f2;
+  --fb-dark: #1466d6;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.5;
+  background: var(--sand);
+}
+
+/* Centers the card both horizontally and vertically */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(90% 60% at 50% 110%, rgba(227, 100, 20, 0.25), transparent 70%),
+    radial-gradient(70% 50% at 50% -10%, rgba(15, 76, 92, 0.22), transparent 70%),
+    var(--sand);
+}
+
+/* The rectangular card */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--sea);
+  border-radius: 12px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 24px 50px -24px rgba(15, 76, 92, 0.4);
+}
+
+.card__title {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.card__sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.card__foot {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Fields */
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder { color: #9aa6a8; }
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--sea);
+  box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.18);
+}
+
+input.invalid { border-color: var(--error); }
+
+.error {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--error);
+}
+
+.field__pw { position: relative; }
+.field__pw input { padding-right: 64px; }
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sea);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.toggle:hover { background: rgba(15, 76, 92, 0.08); }
+.toggle:focus-visible { outline: 2px solid var(--sea); }
+
+/* Checkbox + forgot link */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 22px;
+  font-size: 0.9rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--sea);
+}
+
+.link {
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+.link:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; border-radius: 3px; }
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid rgba(15, 76, 92, 0.35); outline-offset: 2px; }
+
+.btn--primary { color: #fff; background: var(--signal); }
+.btn--primary:hover { background: var(--signal-dark); }
+
+.btn--facebook { color: #fff; background: var(--fb); }
+.btn--facebook:hover { background: var(--fb-dark); }
+
+/* "or" divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+@media (max-width: 420px) {
+  .card { padding: 28px 20px 22px; }
+  .row { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

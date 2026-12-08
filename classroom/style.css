@@ -1,0 +1,24 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f4f6f8; /* Light blue-grey background */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container{
+   border: solid;
+   width: 300px;
+   padding: 20px;
+   margin: auto;
+
+}
+
+.dot
+{
+    pixel:3443543px;
+}
